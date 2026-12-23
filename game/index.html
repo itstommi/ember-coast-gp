@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Ember Coast GP — 8 Racers, 3 Laps, Item Chaos</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🏎️</text></svg>">
+<link rel="stylesheet" href="css/style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<canvas id="game-canvas"></canvas>
+
+<!-- ===== HUD ===== -->
+<div id="hud" class="hidden">
+  <div id="hud-top-left">
+    <div id="hud-position"><span id="pos-num">8</span><span id="pos-suffix">th</span><span id="pos-total">/ 8</span></div>
+    <div id="hud-lap">LAP <b id="lap-num">1</b> / 3</div>
+  </div>
+  <div id="hud-top-right">
+    <div id="hud-time">0:00.00</div>
+    <div id="hud-best">BEST --:--.--</div>
+    <canvas id="minimap" width="170" height="170"></canvas>
+  </div>
+  <div id="hud-bottom-right">
+    <div id="hud-speed"><span id="speed-num">0</span><small>km/h</small></div>
+    <div id="boost-bar-wrap"><div id="boost-bar"></div></div>
+  </div>
+  <div id="hud-item">
+    <div id="item-icon">?</div>
+    <div id="item-name">NO ITEM</div>
+    <div id="item-key">SPACE / E</div>
+  </div>
+  <div id="hud-message"></div>
+  <div id="hud-countdown"></div>
+  <div id="hud-title-tag">EMBER COAST GP</div>
+</div>
+
+<!-- ===== Title / help overlay ===== -->
+<div id="overlay-title" class="overlay">
+  <div class="panel title-panel">
+    <div class="eyebrow">SUNSET VOLCANO CIRCUIT</div>
+    <h1>EMBER COAST <span>GP</span></h1>
+    <div class="subtitle">8 Racers &middot; 3 Laps &middot; Item Chaos</div>
+    <div class="controls-grid">
+      <div><kbd>W</kbd><kbd>&uarr;</kbd> Accelerate</div>
+      <div><kbd>S</kbd><kbd>&darr;</kbd> Brake</div>
+      <div><kbd>A</kbd><kbd>D</kbd> Steer</div>
+      <div><kbd>SHIFT</kbd> Drift (charge boost)</div>
+      <div><kbd>SPACE</kbd> Use item</div>
+      <div><kbd>P</kbd> Pause &middot; <kbd>M</kbd> Mute &middot; <kbd>R</kbd> Restart</div>
+    </div>
+    <div class="items-legend">
+      <span>🌶️ Turbo Pepper</span><span>🫧 Bubble Shield</span>
+      <span>🥥 Coconut Husk</span><span>🔥 Seeker Chili</span>
+    </div>
+    <button id="btn-start" class="big-btn">START RACE</button>
+    <div class="hint">or press ENTER</div>
+  </div>
+</div>
+
+<!-- ===== Pause overlay ===== -->
+<div id="overlay-pause" class="overlay hidden">
+  <div class="panel">
+    <h2>PAUSED</h2>
+    <p>W/&uarr; accelerate &middot; S/&darr; brake &middot; A/D steer<br>
+       SHIFT drift &middot; SPACE item &middot; R restart</p>
+    <button id="btn-resume" class="big-btn">RESUME</button>
+  </div>
+</div>
+
+<!-- ===== Results overlay ===== -->
+<div id="overlay-results" class="overlay hidden">
+  <div class="panel results-panel">
+    <div class="eyebrow">EMBER COAST GP &middot; FINAL RESULTS</div>
+    <h2 id="results-headline">🏆 YOU WIN!</h2>
+    <div id="results-time"></div>
+    <ol id="results-list"></ol>
+    <button id="btn-again" class="big-btn">RACE AGAIN (R)</button>
+  </div>
+</div>
+
+<!-- ===== Touch controls (shown on coarse pointers) ===== -->
+<div id="touch-controls">
+  <div class="touch-left">
+    <button id="touch-left-btn" aria-label="Steer left">&#9664;</button>
+    <button id="touch-right-btn" aria-label="Steer right">&#9654;</button>
+  </div>
+  <div class="touch-right">
+    <button id="touch-item-btn" aria-label="Use item">ITEM</button>
+    <button id="touch-drift-btn" aria-label="Drift">DRIFT</button>
+    <button id="touch-brake-btn" aria-label="Brake">BRAKE</button>
+    <button id="touch-gas-btn" aria-label="Accelerate">GAS</button>
+  </div>
+</div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
